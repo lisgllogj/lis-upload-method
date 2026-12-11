@@ -6,10 +6,8 @@ import { useEffect, useState } from "react";
 export default function UploadPage() {
   const [method, setMethod] = useState("edit");
   const [file, setFile] = useState<File | null>(null);
-  const [quality, setQuality] = useState("18");
   const [fps, setFps] = useState("source");
 
-  // Select LIS EDIT or LIS NOVA from the homepage link.
   useEffect(() => {
     const selected = new URLSearchParams(window.location.search).get("method");
 
@@ -22,7 +20,7 @@ export default function UploadPage() {
     if (!file) return;
 
     alert(
-      `File: ${file.name}\nMethod: LIS ${method.toUpperCase()}\nQuality: ${quality}\nFPS: ${fps}\n\nServer processing is not connected yet.`
+      `File: ${file.name}\nMethod: LIS ${method.toUpperCase()}\nFPS: ${fps === "source" ? "Preserve source" : fps + " FPS"}\n\nServer processing is not connected yet.`
     );
   };
 
@@ -92,21 +90,6 @@ export default function UploadPage() {
         <h2 className="font-bold mt-9 mb-4">SETTINGS</h2>
 
         <label className="block text-gray-400 text-sm">
-          Quality
-
-          <select
-            value={quality}
-            onChange={(e) => setQuality(e.target.value)}
-            className="w-full bg-[#191619] border border-gray-700 rounded-lg p-3 mt-2 text-white"
-          >
-            <option value="16">Very high</option>
-            <option value="18">High</option>
-            <option value="20">Balanced</option>
-            <option value="23">Smaller file</option>
-          </select>
-        </label>
-
-        <label className="block text-gray-400 text-sm mt-5">
           FPS
 
           <select
